@@ -1,17 +1,14 @@
-# SIH26122 — Intelligent Data Capture & Schedule-Linking Layer
+# ANVYRA | SIH26122
 
-A controlled middle layer between messy field evidence and a structured project schedule:
+ANVYRA is a Smart India Hackathon project for linking field reports to project schedules. It extracts progress claims from incoming evidence, suggests schedule activities, and checks submissions against deterministic rules. A supervisor approves or rejects the claim before measured progress is recorded.
 
-> **AI reads the mess. Rules check it. A human approves it. Everything is logged.**
-
-Field reports (typed text, voice transcript, PDF/XLSX/CSV/TXT, scanned diaries, P6 exports) become *claims*.
-Claims are extracted, matched to schedule activities (or decomposed across WBS siblings), checked by deterministic
-rules, prioritised, and only become approved actuals after a Supervisor decision — with a SHA-256 audit chain,
-CSV export and a P6 write-back (local mock).
+[Run locally](#run-it-locally) · [API reference](docs/V2_API.md) · [Deployment guide](docs/V2_DEPLOYMENT.md) · [Contributing](CONTRIBUTING.md)
 
 **Stack:** React + TypeScript + Vite · FastAPI + Pydantic v2 · Supabase (Postgres + Auth) · sentence-transformers + FAISS + RapidFuzz · Groq (primary) / Gemini (fallback) via one shared client.
 
 ## Run it locally
+
+The commands below document the legacy v6 demo flow. For the V2 frontend and hosting setup, use the [V2 frontend notes](docs/V2_FRONTEND.md) and [V2 deployment guide](docs/V2_DEPLOYMENT.md).
 
 Prerequisites: Python 3.13, Node 20+, Tesseract (`brew install tesseract`) for scanned-diary OCR, a filled-in `.env`
 (copy `backend/.env.example`; needs Supabase URL/keys/`DATABASE_URL` and an LLM key).
